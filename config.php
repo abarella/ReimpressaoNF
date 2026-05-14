@@ -1,16 +1,16 @@
 <?php
 /**
- * Arquivo de Configuração do Sistema
+ * Arquivo de Configuraï¿½ï¿½o do Sistema
  * 
- * IMPORTANTE: Este arquivo contém configurações sensíveis.
+ * IMPORTANTE: Este arquivo contï¿½m configuraï¿½ï¿½es sensï¿½veis.
  * Mantenha este arquivo fora do webroot ou proteja-o com .htaccess
  */
 
 // Previne acesso direto ao arquivo via web
-// Verifica se está sendo acessado diretamente (não incluído)
-// Só bloqueia se for acesso HTTP direto ao arquivo config.php
+// Verifica se estï¿½ sendo acessado diretamente (nï¿½o incluï¿½do)
+// Sï¿½ bloqueia se for acesso HTTP direto ao arquivo config.php
 if (php_sapi_name() !== 'cli') {
-    // Verifica se o script atual é o config.php (acesso direto)
+    // Verifica se o script atual ï¿½ o config.php (acesso direto)
     $scriptName = basename($_SERVER['SCRIPT_NAME'] ?? $_SERVER['PHP_SELF'] ?? '');
     if ($scriptName === 'config.php') {
         http_response_code(403);
@@ -19,18 +19,18 @@ if (php_sapi_name() !== 'cli') {
 }
 
 /**
- * Carrega configurações de variáveis de ambiente ou arquivo .env
+ * Carrega configuraï¿½ï¿½es de variï¿½veis de ambiente ou arquivo .env
  */
 function carregarConfiguracao() {
     $config = [];
     
-    // Tenta carregar de variáveis de ambiente primeiro (recomendado para produção)
+    // Tenta carregar de variï¿½veis de ambiente primeiro (recomendado para produï¿½ï¿½o)
     $config['db_server'] = getenv('DB_SERVER') ?: '';
     $config['db_database'] = getenv('DB_DATABASE') ?: '';
     $config['db_user'] = getenv('DB_USER') ?: '';
     $config['db_password'] = getenv('DB_PASSWORD') ?: '';
     
-    // Se não encontrou nas variáveis de ambiente, tenta carregar do arquivo .env
+    // Se nï¿½o encontrou nas variï¿½veis de ambiente, tenta carregar do arquivo .env
     if (empty($config['db_server']) || empty($config['db_database']) || 
         empty($config['db_user']) || empty($config['db_password'])) {
         
@@ -41,7 +41,7 @@ function carregarConfiguracao() {
             $content = @file_get_contents($envFile);
             
             if ($content === false || $content === '') {
-                error_log("Erro ao ler arquivo .env: não foi possível ler o arquivo ou arquivo vazio");
+                error_log("Erro ao ler arquivo .env: nï¿½o foi possï¿½vel ler o arquivo ou arquivo vazio");
             } else {
                 // Remove BOM se presente
                 $content = preg_replace('/^\xEF\xBB\xBF/', '', $content);
@@ -50,10 +50,10 @@ function carregarConfiguracao() {
                 $lines = preg_split('/\r\n|\r|\n/', $content);
                 
                 foreach ($lines as $lineNum => $line) {
-                    // Remove espaços e tabs
+                    // Remove espaï¿½os e tabs
                     $line = trim($line);
                     
-                    // Ignora linhas vazias e comentários
+                    // Ignora linhas vazias e comentï¿½rios
                     if (empty($line) || strpos($line, '#') === 0) {
                         continue;
                     }
@@ -92,7 +92,7 @@ function carregarConfiguracao() {
                             case 'AD_PORT':
                                 $config['ad_port'] = $value;
                                 break;
-                            // Suporte para formato Laravel também
+                            // Suporte para formato Laravel tambï¿½m
                             case 'LDAP_HOST':
                                 if (empty($config['ad_server'])) {
                                     $config['ad_server'] = $value;
@@ -113,12 +113,12 @@ function carregarConfiguracao() {
                 }
             }
         } else {
-            error_log("Arquivo .env não encontrado ou não legível em: " . $envFile);
+            error_log("Arquivo .env nï¿½o encontrado ou nï¿½o legï¿½vel em: " . $envFile);
         }
     }
     
-    // Valida se todas as configurações do banco foram carregadas
-    // (Configurações do AD são opcionais e validadas em auth.php)
+    // Valida se todas as configuraï¿½ï¿½es do banco foram carregadas
+    // (Configuraï¿½ï¿½es do AD sï¿½o opcionais e validadas em auth.php)
     if (empty($config['db_server']) || empty($config['db_database']) || 
         empty($config['db_user']) || empty($config['db_password'])) {
         
@@ -129,27 +129,27 @@ function carregarConfiguracao() {
         if (empty($config['db_user'])) $missing[] = 'DB_USER';
         if (empty($config['db_password'])) $missing[] = 'DB_PASSWORD';
         
-        error_log("Configurações faltando: " . implode(', ', $missing));
+        error_log("Configuraï¿½ï¿½es faltando: " . implode(', ', $missing));
         error_log("Valores carregados - DB_SERVER: '" . ($config['db_server'] ?? 'vazio') . 
                  "', DB_DATABASE: '" . ($config['db_database'] ?? 'vazio') . 
                  "', DB_USER: '" . ($config['db_user'] ?? 'vazio') . 
                  "', DB_PASSWORD: '" . (empty($config['db_password']) ? 'vazio' : '***') . "'");
         
         throw new Exception(
-            'Configurações do banco de dados não encontradas. ' .
-            'Configure as variáveis de ambiente ou crie o arquivo .env. ' .
-            'Consulte o arquivo .env.example para mais informações.'
+            'Configuraï¿½ï¿½es do banco de dados nï¿½o encontradas. ' .
+            'Configure as variï¿½veis de ambiente ou crie o arquivo .env. ' .
+            'Consulte o arquivo .env.example para mais informaï¿½ï¿½es.'
         );
     }
     
     return $config;
 }
 
-// Carrega as configurações
+// Carrega as configuraï¿½ï¿½es
 try {
     $dbConfig = carregarConfiguracao();
     
-    // Define as constantes para compatibilidade com o código existente
+    // Define as constantes para compatibilidade com o cï¿½digo existente
     if (!defined('DB_SERVER')) {
         define('DB_SERVER', $dbConfig['db_server']);
     }
@@ -163,11 +163,11 @@ try {
         define('DB_PASSWORD', $dbConfig['db_password']);
     }
 } catch (Exception $e) {
-    // Em produção, não exponha detalhes do erro
-    error_log('Erro ao carregar configurações: ' . $e->getMessage());
+    // Em produï¿½ï¿½o, nï¿½o exponha detalhes do erro
+    error_log('Erro ao carregar configuraï¿½ï¿½es: ' . $e->getMessage());
     error_log('Stack trace: ' . $e->getTraceAsString());
     
-    // Exibe mensagem genérica ao usuário
+    // Exibe mensagem genï¿½rica ao usuï¿½rio
     if (php_sapi_name() !== 'cli') {
         // Limpa qualquer output anterior
         while (ob_get_level() > 0) {
@@ -176,7 +176,7 @@ try {
         
         http_response_code(500);
         header('Content-Type: text/html; charset=UTF-8');
-        die('Erro de configuração do sistema. Entre em contato com o administrador.');
+        die('Erro de configuraï¿½ï¿½o do sistema. Entre em contato com o administrador.');
     } else {
         die('Erro: ' . $e->getMessage() . PHP_EOL);
     }

@@ -1072,6 +1072,26 @@ if (!isset($_POST['acao']) && php_sapi_name() !== 'cli' && isset($_SERVER['REQUE
             background-color: #b71c1c;
         }
         
+        .btn-consulta {
+            background-color: #2e7d32;
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-consulta:hover {
+            background-color: #1b5e20;
+        }
+        
         .alert {
             padding: 15px;
             margin-bottom: 20px;
@@ -1237,6 +1257,7 @@ if (!isset($_POST['acao']) && php_sapi_name() !== 'cli' && isset($_SERVER['REQUE
             </div>
             
             <div class="buttons">
+                <a class="btn-consulta" href="consulta_nf_cr_hoje.php"><?php echo htmlspecialchars(utf8('Reimpressão por data'), ENT_QUOTES, 'UTF-8'); ?></a>
                 <button type="submit" class="btn-executar"><?php echo htmlspecialchars(utf8('Executar'), ENT_QUOTES, 'UTF-8'); ?></button>
                 <button type="button" class="btn-sair" onclick="window.close()"><?php echo htmlspecialchars(utf8('SAIR'), ENT_QUOTES, 'UTF-8'); ?></button>
             </div>
