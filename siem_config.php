@@ -28,9 +28,9 @@ class SiemConfig {
     const ALERTS_LOG_FILE = 'alerts.log';
     
     // Configurações de Alertas
-    const ALERT_EMAIL_ENABLED = false; // Desabilitado por padrão
-    const ALERT_EMAIL_TO = 'admin@empresa.com';
-    const ALERT_EMAIL_FROM = 'siem@empresa.com';
+    const ALERT_EMAIL_ENABLED = true; // Desabilitado por padrão
+    const ALERT_EMAIL_TO = 'alberto.j-basis@ipen.br';
+    const ALERT_EMAIL_FROM = 'siem@ipen.br';
     const ALERT_WEBHOOK_URL = ''; // URL para webhook (Slack, Teams, etc.)
     
     // Configurações de Detecção de Anomalias
@@ -108,7 +108,6 @@ class SiemConfig {
     
     // IPs suspeitos conhecidos (lista básica - expandir conforme necessário)
     public static $known_malicious_ips = [
-        '127.0.0.1', // Exemplo - remover em produção
         // Adicionar IPs maliciosos conhecidos aqui
     ];
     
